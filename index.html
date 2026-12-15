@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ef">
+    <meta name="description" content="The personal site of anduill.">
+    <title>anduill — Personal site</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#home" aria-label="anduill home">anduill<span>.</span></a>
+        <a class="top-link" href="https://github.com/anduill" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="hero" id="home" aria-labelledby="intro-title">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Hello, world</p>
+        <h1 id="intro-title">A little corner<br>of the internet<span class="accent">.</span></h1>
+        <p class="intro">I'm <strong>anduill</strong> — a developer, builder, and curious person. This is my home on the web; more soon.</p>
+        <a class="button" href="https://github.com/anduill" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="orbit-core" aria-hidden="true">a.</div>
+      </section>
+
+      <footer class="footer" id="about">
+        <span>Made for the open web.</span>
+        <span>© <span id="year">2026</span> anduill</span>
+      </footer>
+    </main>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

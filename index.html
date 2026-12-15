@@ -1,37 +1,558 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f4ef">
-    <meta name="description" content="The personal site of anduill.">
-    <title>anduill — Personal site</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <main class="page-shell">
-      <header class="topbar">
-        <a class="wordmark" href="#home" aria-label="anduill home">anduill<span>.</span></a>
-        <a class="top-link" href="https://github.com/anduill" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David J. Garcia · PhD Student, Intelligent Systems and Robotics, UWF</title>
+  <meta name="description" content="David J. Garcia is a PhD student in Intelligent Systems and Robotics at the University of West Florida, researching embodied AI agents, drones, sim-to-real generalization, and edge deployment.">
+  <meta name="author" content="David J. Garcia">
+  <meta name="theme-color" content="#0b1418">
+  <link rel="canonical" href="https://anduill.github.io/">
 
-      <section class="hero" id="home" aria-labelledby="intro-title">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Hello, world</p>
-        <h1 id="intro-title">A little corner<br>of the internet<span class="accent">.</span></h1>
-        <p class="intro">I'm <strong>anduill</strong> — a developer, builder, and curious person. This is my home on the web; more soon.</p>
-        <a class="button" href="https://github.com/anduill" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
-        <div class="orbit orbit-one" aria-hidden="true"></div>
-        <div class="orbit orbit-two" aria-hidden="true"></div>
-        <div class="orbit-core" aria-hidden="true">a.</div>
-      </section>
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="David J. Garcia · PhD Student, Intelligent Systems and Robotics, UWF">
+  <meta property="og:description" content="Embodied AI agents, drones, sim-to-real generalization, and edge deployment.">
+  <meta property="og:url" content="https://anduill.github.io/">
+  <meta property="og:image" content="https://anduill.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aerial view of a simulated town with David J. Garcia's name and research areas.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="David J. Garcia · PhD Student, UWF">
+  <meta name="twitter:description" content="Embodied AI agents, drones, sim-to-real generalization, and edge deployment.">
+  <meta name="twitter:image" content="https://anduill.github.io/assets/og-image.jpg">
 
-      <footer class="footer" id="about">
-        <span>Made for the open web.</span>
-        <span>© <span id="year">2026</span> anduill</span>
-      </footer>
-    </main>
-    <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
-  </body>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "David J. Garcia",
+    "jobTitle": "PhD Student",
+    "email": "mailto:dgarcia@uwf.edu",
+    "url": "https://anduill.github.io/",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of West Florida" },
+    "sameAs": ["https://github.com/anduill"]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --ink: #14211f;
+      --muted: #55635f;
+      --line: rgba(20, 33, 31, .12);
+      --accent: #0f766e;
+      --accent-strong: #0b5c56;
+      --accent-soft: #e3f1ee;
+      --dark: #0b1418;
+      --dark-2: #111f25;
+      --dark-ink: #e8efec;
+      --dark-muted: #9fb3ad;
+      --radius: 16px;
+      --max: 1120px;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, video { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent-strong); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 3px; border-radius: 4px; }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      background: var(--ink); color: #fff; padding: 10px 16px;
+    }
+    .skip:focus { left: 8px; top: 8px; }
+
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 20, 24, .82);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      backdrop-filter: saturate(140%) blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      color: var(--dark-ink);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+    .brand svg { width: 28px; height: 28px; }
+    .brand span.dot { color: #2dd4bf; }
+    .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--dark-muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background: var(--dark);
+      color: var(--dark-ink);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero video, .hero .hero-poster {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: -2;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(11, 20, 24, .94) 0%, rgba(11, 20, 24, .82) 45%, rgba(11, 20, 24, .45) 100%),
+        linear-gradient(0deg, rgba(11, 20, 24, .85) 0%, rgba(11, 20, 24, 0) 40%);
+    }
+    .hero::before {
+      /* faint grid, like a simulator viewport */
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(45, 212, 191, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, .07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(90deg, #000 0%, transparent 70%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 70%);
+    }
+    .hero-inner { padding: 112px 0 120px; max-width: 720px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+      color: #7fe3d3; margin: 0 0 22px;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 0 4px rgba(45, 212, 191, .18); }
+    h1 { margin: 0 0 14px; font-size: clamp(44px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; color: #fff; }
+    .role { margin: 0 0 26px; font-size: clamp(18px, 2.2vw, 22px); color: #cfe0da; }
+    .role strong { color: #fff; font-weight: 600; }
+    .pitch { margin: 0 0 36px; font-size: clamp(17px, 1.8vw, 19px); color: #b9cbc5; max-width: 640px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px;
+      font-weight: 600; font-size: 15px; text-decoration: none;
+      border: 1px solid transparent; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #2dd4bf; color: #06201c; }
+    .btn-primary:hover { background: #5eead4; color: #06201c; }
+    .btn-ghost { border-color: rgba(255, 255, 255, .28); color: #fff; }
+    .btn-ghost:hover { border-color: #fff; color: #fff; background: rgba(255, 255, 255, .06); }
+    .btn-outline { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-strong); }
+    .btn-solid { background: var(--ink); color: #fff; }
+    .btn-solid:hover { background: #22332f; color: #fff; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    .hero-caption {
+      position: absolute; right: 24px; bottom: 18px;
+      font-family: var(--mono); font-size: 12px; color: rgba(255, 255, 255, .6);
+      letter-spacing: .04em;
+    }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: 88px 0; }
+    section.block.alt { background: #efeee9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { margin-bottom: 36px; }
+    .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+    h2 { margin: 0; font-size: clamp(28px, 3.6vw, 38px); letter-spacing: -.025em; line-height: 1.15; }
+    .lead { color: var(--muted); max-width: 680px; margin: 12px 0 0; }
+
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+    .about-text p { margin: 0 0 18px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .facts {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 8px 24px; margin: 0;
+    }
+    .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .facts div:last-child { border-bottom: 0; }
+    .facts dt { font-family: var(--mono); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 3px; }
+    .facts dd { margin: 0; }
+
+    /* ---------- Research cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+    .card {
+      grid-column: span 2;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(20, 33, 31, .35); border-color: rgba(15, 118, 110, .35); }
+    .card.wide { grid-column: span 3; }
+    .card .icon {
+      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent-strong); margin-bottom: 18px;
+    }
+    .card .icon svg { width: 24px; height: 24px; }
+    .card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    /* ---------- Publications ---------- */
+    .pub {
+      display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; align-items: start;
+    }
+    .pub-thumb { border-radius: 12px; overflow: hidden; aspect-ratio: 9 / 16; background: var(--dark); position: relative; }
+    .pub-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .pub-type { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent-strong); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+    .pub h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.25; letter-spacing: -.015em; }
+    .pub .authors { margin: 0 0 4px; }
+    .pub .venue { margin: 0 0 16px; color: var(--muted); }
+    .pub .abstract { margin: 0 0 22px; color: var(--muted); }
+    .pub .links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* ---------- Videos ---------- */
+    .videos { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+    figure.media { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.media video { width: 100%; background: #000; }
+    figure.media .frame-portrait { display: flex; justify-content: center; background: var(--dark); }
+    figure.media .frame-portrait video { width: auto; height: auto; max-height: 640px; aspect-ratio: 9 / 16; }
+    figcaption { padding: 18px 22px 22px; }
+    figcaption h3 { margin: 0 0 6px; font-size: 19px; }
+    figcaption p { margin: 0; color: var(--muted); font-size: 15px; }
+    .labels { display: flex; justify-content: space-between; padding: 8px 16px; background: var(--dark); color: var(--dark-muted); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+
+    /* ---------- News ---------- */
+    .news { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .news li { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .news time { font-family: var(--mono); font-size: 14px; color: var(--accent-strong); padding-top: 2px; }
+
+    /* ---------- Contact ---------- */
+    .contact-box {
+      background: var(--dark); color: var(--dark-ink); border-radius: 22px;
+      padding: 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .contact-box::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(45, 212, 191, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, .06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .contact-box > * { position: relative; }
+    .contact-box h2 { color: #fff; }
+    .contact-box p { color: var(--dark-muted); margin: 12px 0 0; }
+    .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .contact-list a {
+      display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .14); color: #fff; text-decoration: none; font-weight: 500;
+    }
+    .contact-list a:hover { border-color: #2dd4bf; background: rgba(45, 212, 191, .08); color: #fff; }
+    .contact-list svg { width: 20px; height: 20px; color: #2dd4bf; flex: none; }
+
+    footer.site-footer { padding: 32px 0 40px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .about-grid, .videos, .contact-box { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .card, .card.wide { grid-column: span 1; }
+      .card:last-child { grid-column: span 2; }
+      .contact-box { padding: 40px 32px; }
+      .hero-caption { display: none; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .nav { height: auto; padding: 14px 0; flex-wrap: wrap; gap: 8px 16px; }
+      .nav-links { gap: 16px; flex-wrap: wrap; }
+      .nav-links a { font-size: 14px; }
+      html { scroll-padding-top: 110px; }
+      .hero-inner { padding: 64px 0 72px; }
+      .hero::after {
+        background: linear-gradient(180deg, rgba(11, 20, 24, .78) 0%, rgba(11, 20, 24, .9) 100%);
+      }
+      section.block { padding: 60px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .card:last-child { grid-column: span 1; }
+      .pub { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+      .pub-thumb { max-width: 240px; }
+      .news li { grid-template-columns: 1fr; gap: 4px; }
+      .facts div { grid-template-columns: 1fr; gap: 2px; }
+      .contact-box { padding: 36px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="David J. Garcia, back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round">
+          <path d="M11 11 6 6M21 11l5-5M11 21l-5 5M21 21l5 5"/>
+          <circle cx="5.5" cy="5.5" r="3"/><circle cx="26.5" cy="5.5" r="3"/><circle cx="5.5" cy="26.5" r="3"/><circle cx="26.5" cy="26.5" r="3"/>
+          <rect x="11" y="11" width="10" height="10" rx="2.5" fill="#2dd4bf" stroke="none"/>
+        </svg>
+        David J. Garcia<span class="dot">.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <!-- Background: 15 s muted loop of a photoreal re-render of a simulated aerial fly-through. -->
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero_poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/hero_loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-inner wrap">
+        <p class="eyebrow">PhD Student · University of West Florida</p>
+        <h1 id="hero-title">David J. Garcia</h1>
+        <p class="role"><strong>First-year PhD student</strong>, Department of Intelligent Systems and Robotics</p>
+        <p class="pitch">I work on AI agents that perceive and act in the physical world, with a focus on drones.
+          My research connects simulation and reality: generating varied, executable scenarios to test agents,
+          and building the methods and tools that help those agents run well on small, resource-limited hardware.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:dgarcia@uwf.edu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/anduill" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="#publications">Research &amp; videos</a>
+          <!-- TODO: Google Scholar. Once the profile exists, paste this link into the actions above:
+               <a class="btn btn-ghost" href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          -->
+          <!-- TODO (optional): LinkedIn / X links can go here too once you want them public. -->
+        </div>
+      </div>
+      <p class="hero-caption">Photoreal re-render of a simulated aerial fly-through</p>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="block" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <div class="section-head">
+            <p class="kicker">About</p>
+            <h2 id="about-title">From simulation to the real world</h2>
+          </div>
+          <p>I'm a first-year PhD student in the Department of Intelligent Systems and Robotics at the
+            University of West Florida. My work sits at the intersection of embodied AI, robotics, and simulation,
+            and I'm especially interested in applications built for drones.</p>
+          <p>Agents that look flawless in simulation often stumble in the real world, where lighting, wind,
+            sensor noise, and limited onboard compute all differ from what the simulator assumed.
+            I study how to close that gap: by generating rich, varied test scenarios, by finding the failures
+            that matter, and by designing agentic systems that can perceive and act reliably on edge hardware.</p>
+          <!-- TODO (optional): add a short bio line, advisor name, or CV link here. -->
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>PhD student (first year)</dd></div>
+          <div><dt>Dept.</dt><dd>Intelligent Systems and Robotics</dd></div>
+          <div><dt>University</dt><dd>University of West Florida</dd></div>
+          <div><dt>Focus</dt><dd>Embodied AI · Drones · Simulation</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:dgarcia@uwf.edu">dgarcia@uwf.edu</a></dd></div>
+          <!-- TODO (optional): profile photo. Add an <img src="assets/photo.jpg" alt="David J. Garcia"> above this list if you want one. -->
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section class="block alt" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Research interests</p>
+          <h2 id="research-title">What I work on</h2>
+          <p class="lead">Building agents that perceive, decide, and act, and making sure what works in simulation keeps working in the real world.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+            </div>
+            <h3>Agentic systems for perception and action</h3>
+            <p>AI agentic systems that turn perception into embodied action: sensing the world, reasoning about it, and acting on it.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>
+            </div>
+            <h3>Stochastic scenario generation</h3>
+            <p>Simulation that combines Scenic with CarlaAir to build declarative, executable scenarios with built-in variability, for performance testing of embodied agents.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+            </div>
+            <h3>Edge deployment</h3>
+            <p>Methods and tools to quickly improve and discover agentic systems that work well on edge deployments with limited hardware.</p>
+          </article>
+
+          <article class="card wide">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9 5 5M15 9l4-4M9 15l-4 4M15 15l4 4"/><circle cx="4" cy="4" r="2"/><circle cx="20" cy="4" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="20" r="2"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+            </div>
+            <h3>Drones: architectures and policies</h3>
+            <p>Training new architectures and policies for drones, with a particular interest in drone-specific applications and technology.</p>
+          </article>
+
+          <article class="card wide">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/><path d="M20 12H4"/></svg>
+            </div>
+            <h3>Sim-to-real generalization</h3>
+            <p>How embodied agents trained in simulation can generalize to physical interaction in the real world, the subject of my survey preprint.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section class="block" id="publications" aria-labelledby="pubs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Publications</p>
+          <h2 id="pubs-title">Papers</h2>
+        </div>
+        <article class="pub">
+          <a class="pub-thumb" href="#videos" aria-label="Watch the video explainer of the survey">
+            <img src="assets/survey_explainer_poster.jpg" alt="Still from the video explainer: a drone flying over a simulated city with the caption “This drone flies perfectly… in simulation.”" width="720" height="1280" loading="lazy">
+          </a>
+          <div>
+            <span class="pub-type">Preprint · Survey · 2026</span>
+            <h3>From Simulation to Reality: Generalizing Embodied Agents for Physical Interaction</h3>
+            <p class="authors">David J. Garcia</p>
+            <p class="venue">Department of Intelligent Systems and Robotics, University of West Florida</p>
+            <p class="abstract">A survey of how embodied agents trained in simulation can be made to generalize to physical interaction in the real world.</p>
+            <div class="links">
+              <a class="btn btn-solid" href="https://github.com/anduill/uwf_sim_2_real" target="_blank" rel="noopener noreferrer">Code &amp; references on GitHub ↗</a>
+              <a class="btn btn-outline" href="#videos">Watch the explainer ↓</a>
+              <!-- TODO: add a PDF link once the preprint is posted publicly (e.g. arXiv):
+                   <a class="btn btn-outline" href="PDF_URL">PDF</a>
+              -->
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= VIDEOS ================= -->
+    <section class="block alt" id="videos" aria-labelledby="videos-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Videos &amp; demos</p>
+          <h2 id="videos-title">Seeing the sim-to-real gap</h2>
+        </div>
+        <div class="videos">
+          <figure class="media">
+            <div class="labels" aria-hidden="true"><span>Simulation</span><span>Photoreal re-render</span></div>
+            <video controls preload="none" playsinline poster="assets/sim_to_photoreal_poster.jpg" width="1280" height="480" aria-label="Side-by-side video: simulated aerial fly-through on the left, photoreal re-render on the right">
+              <source src="assets/sim_to_photoreal.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
+            <figcaption>
+              <h3>Simulation vs. photoreal re-render</h3>
+              <p>The same aerial fly-through, side by side: the original simulator view (left) and a photorealistic re-render (right), with the scene and agents kept in the same places.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media">
+            <div class="frame-portrait">
+              <video controls preload="none" playsinline poster="assets/survey_explainer_poster.jpg" width="540" height="960" aria-label="Short animated explainer of the survey From Simulation to Reality">
+                <source src="assets/survey_explainer.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+            </div>
+            <figcaption>
+              <h3>Survey explainer (60 s)</h3>
+              <p>A short animated tour of the ideas in <em>From Simulation to Reality</em>. Turn on sound for the soundtrack.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEWS ================= -->
+    <section class="block" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">News</p>
+          <h2 id="news-title">Updates</h2>
+        </div>
+        <ul class="news">
+          <li>
+            <time datetime="2026-12">December 2026</time>
+            <span>Survey preprint <a href="#publications"><em>From Simulation to Reality: Generalizing Embodied Agents for Physical Interaction</em></a>, with its <a href="https://github.com/anduill/uwf_sim_2_real" target="_blank" rel="noopener noreferrer">reference repository</a>.</span>
+          </li>
+          <!-- TODO: add future news items here (talks, acceptances, new papers). -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="block" id="contact" aria-labelledby="contact-title" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <p class="kicker" style="color:#7fe3d3">Contact</p>
+            <h2 id="contact-title">Let's talk drones, simulation, and embodied AI</h2>
+            <p>I'm happy to hear from researchers, students, and collaborators interested in sim-to-real learning, scenario generation, or edge-deployed agents.</p>
+          </div>
+          <ul class="contact-list">
+            <li><a href="mailto:dgarcia@uwf.edu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              dgarcia@uwf.edu</a></li>
+            <li><a href="https://github.com/anduill" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              github.com/anduill</a></li>
+            <!-- TODO: Google Scholar / LinkedIn / X: add <li><a href="...">...</a></li> items here when available. -->
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> David J. Garcia · University of West Florida</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Respect visitors who prefer reduced motion: show the hero poster instead of the looping video.
+    (function () {
+      var v = document.querySelector('.hero-video');
+      if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        v.removeAttribute('autoplay'); v.pause();
+      }
+    })();
+  </script>
+</body>
 </html>

@@ -3,7 +3,8 @@ DEPLOYING THE NEW HOMEPAGE TO https://anduill.github.io/
 
 What's in this folder
   index.html            The new homepage. All CSS is inline, so it needs no style.css.
-  assets/               Videos, poster images, social preview image, favicon.
+  assets/               Videos, poster images, social preview image, favicon,
+                        and photo.jpg (profile photo shown in the hero).
   preview-desktop.png   Screenshots for review only. Do NOT upload these.
   preview-mobile.png
   README-DEPLOY.txt     This file.
@@ -30,6 +31,11 @@ Steps (from your Mac, in Terminal)
 
      cp ~/Downloads/anduill-site/index.html .
      cp -R ~/Downloads/anduill-site/assets .
+
+   The assets folder includes assets/photo.jpg, the profile photo that
+   appears as a circle in the hero next to your name. Make sure it gets
+   copied along with the rest of assets/:
+     ls assets/photo.jpg
 
    Optional: remove the old stylesheet that is no longer used:
      git rm style.css
@@ -58,8 +64,9 @@ Placeholders to fill in later (search index.html for "TODO")
   * Google Scholar link: commented-out button in the hero and a commented
     contact item. Replace YOUR_ID and uncomment.
   * LinkedIn / X: optional, commented spots in the hero and contact list.
-  * Profile photo: optional. Put it at assets/photo.jpg and add an <img>
-    where the TODO comment is in the About section.
+  * Profile photo: done. assets/photo.jpg (340x340 head-and-shoulders crop)
+    is shown in the hero. To swap in a different photo later, replace
+    assets/photo.jpg with a square image of the same name.
   * Survey PDF: add a PDF button in Publications once the preprint is
     posted publicly (e.g. on arXiv). There is no public PDF right now.
   * Advisor name, CV link, bio details: optional TODO in About.

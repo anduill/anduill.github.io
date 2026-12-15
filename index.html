@@ -33,6 +33,7 @@
     "jobTitle": "PhD Student",
     "email": "mailto:dgarcia@uwf.edu",
     "url": "https://anduill.github.io/",
+    "image": "https://anduill.github.io/assets/photo.jpg",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "University of West Florida" },
     "sameAs": ["https://github.com/anduill"]
   }
@@ -129,7 +130,19 @@
       mask-image: linear-gradient(90deg, #000 0%, transparent 70%);
       -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 70%);
     }
-    .hero-inner { padding: 112px 0 120px; max-width: 720px; }
+    .hero-inner {
+      padding: 104px 0 112px;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center;
+    }
+    .hero-text { max-width: 720px; }
+    .portrait {
+      margin: 0; width: clamp(220px, 24vw, 300px); aspect-ratio: 1;
+      border-radius: 50%; overflow: hidden; position: relative;
+      border: 4px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 0 0 1px rgba(45, 212, 191, .45), 0 0 60px rgba(45, 212, 191, .18), 0 24px 50px -20px rgba(0, 0, 0, .7);
+      background: #1a262b;
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 10px;
       font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
@@ -269,6 +282,8 @@
       .card:last-child { grid-column: span 2; }
       .contact-box { padding: 40px 32px; }
       .hero-caption { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 0; }
+      .portrait { width: 180px; order: -1; margin-bottom: 28px; }
     }
     @media (max-width: 680px) {
       body { font-size: 16px; }
@@ -277,7 +292,8 @@
       .nav-links { gap: 16px; flex-wrap: wrap; }
       .nav-links a { font-size: 14px; }
       html { scroll-padding-top: 110px; }
-      .hero-inner { padding: 64px 0 72px; }
+      .hero-inner { padding: 48px 0 64px; }
+      .portrait { width: 150px; margin-bottom: 24px; }
       .hero::after {
         background: linear-gradient(180deg, rgba(11, 20, 24, .78) 0%, rgba(11, 20, 24, .9) 100%);
       }
@@ -327,6 +343,7 @@
         <source src="assets/hero_loop.mp4" type="video/mp4">
       </video>
       <div class="hero-inner wrap">
+        <div class="hero-text">
         <p class="eyebrow">PhD Student · University of West Florida</p>
         <h1 id="hero-title">David J. Garcia</h1>
         <p class="role"><strong>First-year PhD student</strong>, Department of Intelligent Systems and Robotics</p>
@@ -348,6 +365,10 @@
           -->
           <!-- TODO (optional): LinkedIn / X links can go here too once you want them public. -->
         </div>
+          </div>
+        <figure class="portrait">
+          <img src="assets/photo.jpg" alt="David J. Garcia" width="340" height="340" fetchpriority="high">
+        </figure>
       </div>
       <p class="hero-caption">Photoreal re-render of a simulated aerial fly-through</p>
     </section>
@@ -368,14 +389,13 @@
             I study how to close that gap: by generating rich, varied test scenarios, by finding the failures
             that matter, and by designing agentic systems that can perceive and act reliably on edge hardware.</p>
           <!-- TODO (optional): add a short bio line, advisor name, or CV link here. -->
-        </div>
+          </div>
         <dl class="facts">
           <div><dt>Role</dt><dd>PhD student (first year)</dd></div>
           <div><dt>Dept.</dt><dd>Intelligent Systems and Robotics</dd></div>
           <div><dt>University</dt><dd>University of West Florida</dd></div>
           <div><dt>Focus</dt><dd>Embodied AI · Drones · Simulation</dd></div>
           <div><dt>Email</dt><dd><a href="mailto:dgarcia@uwf.edu">dgarcia@uwf.edu</a></dd></div>
-          <!-- TODO (optional): profile photo. Add an <img src="assets/photo.jpg" alt="David J. Garcia"> above this list if you want one. -->
         </dl>
       </div>
     </section>
@@ -387,7 +407,7 @@
           <p class="kicker">Research interests</p>
           <h2 id="research-title">What I work on</h2>
           <p class="lead">Building agents that perceive, decide, and act, and making sure what works in simulation keeps working in the real world.</p>
-        </div>
+          </div>
         <div class="cards">
           <article class="card">
             <div class="icon" aria-hidden="true">
@@ -428,7 +448,7 @@
             <h3>Sim-to-real generalization</h3>
             <p>How embodied agents trained in simulation can generalize to physical interaction in the real world, the subject of my survey preprint.</p>
           </article>
-        </div>
+          </div>
       </div>
     </section>
 
@@ -438,7 +458,7 @@
         <div class="section-head">
           <p class="kicker">Publications</p>
           <h2 id="pubs-title">Papers</h2>
-        </div>
+          </div>
         <article class="pub">
           <a class="pub-thumb" href="#videos" aria-label="Watch the video explainer of the survey">
             <img src="assets/survey_explainer_poster.jpg" alt="Still from the video explainer: a drone flying over a simulated city with the caption “This drone flies perfectly… in simulation.”" width="720" height="1280" loading="lazy">
@@ -467,7 +487,7 @@
         <div class="section-head">
           <p class="kicker">Videos &amp; demos</p>
           <h2 id="videos-title">Seeing the sim-to-real gap</h2>
-        </div>
+          </div>
         <div class="videos">
           <figure class="media">
             <div class="labels" aria-hidden="true"><span>Simulation</span><span>Photoreal re-render</span></div>
@@ -493,7 +513,7 @@
               <p>A short animated tour of the ideas in <em>From Simulation to Reality</em>. Turn on sound for the soundtrack.</p>
             </figcaption>
           </figure>
-        </div>
+          </div>
       </div>
     </section>
 
@@ -503,7 +523,7 @@
         <div class="section-head">
           <p class="kicker">News</p>
           <h2 id="news-title">Updates</h2>
-        </div>
+          </div>
         <ul class="news">
           <li>
             <time datetime="2026-12">December 2026</time>
@@ -532,7 +552,7 @@
               github.com/anduill</a></li>
             <!-- TODO: Google Scholar / LinkedIn / X: add <li><a href="...">...</a></li> items here when available. -->
           </ul>
-        </div>
+          </div>
       </div>
     </section>
   </main>
